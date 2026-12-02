@@ -35,3 +35,99 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+app-cabecalho {
+  display: block;
+}
+
+.login {
+  max-width: 420px;
+  margin: 0 auto;
+  padding-top: 8vh;
+}
+
+.login-topo {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.login-topo ion-icon {
+  font-size: 72px;
+}
+
+.login-topo h1 {
+  margin: 8px 0 0;
+  font-weight: 700;
+}
+
+.mensagem-erro {
+  text-align: center;
+  margin: 12px 0;
+}
+
+.estado-vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 48px 24px;
+}
+
+.estado-vazio ion-icon {
+  font-size: 56px;
+  color: var(--ion-color-medium);
+}
+
+.atalhos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  margin-top: 16px;
+}
+
+.atalhos ion-card {
+  margin: 4px;
+}
+
+.atalhos ion-icon {
+  font-size: 32px;
+}
+
+.atalhos h3 {
+  margin: 8px 0 4px;
+  font-weight: 600;
+  color: var(--ion-text-color);
+}
+
+.atalhos p {
+  font-size: 0.8rem;
+}
+
+.candidato-apuracao {
+  margin: 12px 0;
+}
+
+.candidato-apuracao .linha {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+  color: var(--ion-text-color);
+}
+
+.avatar-iniciais {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
+  font-weight: 600;
+}
+
+.item-ativo {
+  --color: var(--ion-color-primary);
+}
+
+.item-ativo ion-icon {
+  color: var(--ion-color-primary);
+}

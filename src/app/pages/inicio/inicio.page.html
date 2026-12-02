@@ -1,0 +1,23 @@
+<app-cabecalho titulo="Início"></app-cabecalho>
+
+<ion-content class="ion-padding">
+  <h2>Olá, {{ auth.sessao()?.nome }}</h2>
+  <ion-text color="medium"><p>Você está conectado como:</p></ion-text>
+  @for (perfil of auth.perfis(); track perfil) {
+  <ion-chip color="primary">
+    <ion-label>{{ nomesPerfis[perfil] }}</ion-label>
+  </ion-chip>
+  }
+
+  <div class="atalhos">
+    @for (item of atalhos(); track item.url) {
+    <ion-card button [routerLink]="item.url">
+      <ion-card-content>
+        <ion-icon [name]="item.icone" color="primary"></ion-icon>
+        <h3>{{ item.titulo }}</h3>
+        <p>{{ item.descricao }}</p>
+      </ion-card-content>
+    </ion-card>
+    }
+  </div>
+</ion-content>

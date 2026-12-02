@@ -1,0 +1,13 @@
+<app-cabecalho titulo="Integrantes" [voltarPara]="auth.logado() ? undefined : '/login'"></app-cabecalho>
+
+<ion-content>
+  <ion-list>
+    <ion-list-header>Sistema de Simulação de Eleição Eletrônica</ion-list-header>
+    @for (nome of integrantes; track nome) {
+    <ion-item>
+      <ion-avatar slot="start" class="avatar-iniciais">{{ iniciais(nome) }}</ion-avatar>
+      <ion-label>{{ nome }}</ion-label>
+    </ion-item>
+    }
+  </ion-list>
+</ion-content>

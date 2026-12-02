@@ -1,3 +1,43 @@
 <ion-app>
-  <ion-router-outlet></ion-router-outlet>
+  <ion-menu contentId="conteudo-principal" type="overlay" [disabled]="!auth.logado()">
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>Eleição Eletrônica</ion-title>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content>
+      <ion-list lines="none">
+        <ion-item>
+          <ion-label>
+            <h2>{{ auth.sessao()?.nome }}</h2>
+            <ion-note>{{ perfisTexto() }}</ion-note>
+          </ion-label>
+        </ion-item>
+        @for (item of itens(); track item.url) {
+          <ion-menu-toggle [autoHide]="false">
+            <ion-item
+              button
+              [routerLink]="item.url"
+              routerLinkActive="item-ativo"
+              routerDirection="root"
+              detail="false"
+            >
+              <ion-icon slot="start" [name]="item.icone"></ion-icon>
+              <ion-label>{{ item.titulo }}</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+        }
+      </ion-list>
+    </ion-content>
+    <ion-footer>
+      <ion-menu-toggle [autoHide]="false">
+        <ion-item button lines="none" detail="false" (click)="auth.logout()">
+          <ion-icon slot="start" name="log-out-outline" color="danger"></ion-icon>
+          <ion-label color="danger">Sair</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+    </ion-footer>
+  </ion-menu>
+
+  <ion-router-outlet id="conteudo-principal"></ion-router-outlet>
 </ion-app>

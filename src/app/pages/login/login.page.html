@@ -1,0 +1,68 @@
+<ion-content class="ion-padding">
+  <div class="login">
+    <div class="login-topo">
+      <ion-icon name="checkmark-done-circle-outline" color="primary"></ion-icon>
+      <h1>Eleição Eletrônica</h1>
+      <ion-text color="medium"><p>Entre com seu usuário e senha</p></ion-text>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="entrar()">
+      <ion-list lines="full">
+        <ion-item>
+          <ion-input
+            label="Usuário"
+            labelPlacement="stacked"
+            formControlName="username"
+            autocomplete="username"
+          ></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-input
+            label="Senha"
+            labelPlacement="stacked"
+            type="password"
+            formControlName="senha"
+            autocomplete="current-password"
+          >
+            <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+          </ion-input>
+        </ion-item>
+      </ion-list>
+
+      @if (erro()) {
+      <ion-text color="danger"><p class="mensagem-erro">{{ erro() }}</p></ion-text>
+      }
+
+      <ion-button expand="block" type="submit" [disabled]="enviando()">
+        @if (enviando()) {
+        <ion-spinner name="crescent"></ion-spinner>
+        } @else { Entrar }
+      </ion-button>
+    </form>
+
+    <ion-button fill="clear" expand="block" size="small" (click)="mostrarServidor.set(!mostrarServidor())">
+      <ion-icon slot="start" name="server-outline"></ion-icon>
+      Servidor da API
+    </ion-button>
+
+    @if (mostrarServidor()) {
+    <ion-list lines="full">
+      <ion-item>
+        <ion-input
+          #campoServidor
+          label="Endereço"
+          labelPlacement="stacked"
+          placeholder="http://192.168.0.10:8080"
+          [value]="servidor()"
+        ></ion-input>
+      </ion-item>
+    </ion-list>
+    <ion-button expand="block" fill="outline" (click)="salvarServidor(campoServidor.value)">Salvar endereço</ion-button>
+    }
+
+    <ion-button fill="clear" expand="block" size="small" routerLink="/integrantes">
+      <ion-icon slot="start" name="people-outline"></ion-icon>
+      Integrantes do grupo
+    </ion-button>
+  </div>
+</ion-content>
