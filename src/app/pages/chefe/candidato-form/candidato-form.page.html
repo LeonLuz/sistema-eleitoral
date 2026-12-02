@@ -1,0 +1,89 @@
+<app-cabecalho titulo="Novo candidato" voltarPara="/chefe/candidatos"></app-cabecalho>
+
+<ion-content>
+  <form [formGroup]="form" (ngSubmit)="salvar()">
+    <ion-list>
+      <ion-list-header>Dados pessoais</ion-list-header>
+      <ion-item>
+        <ion-input label="Nome" labelPlacement="stacked" formControlName="nome"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input label="CPF" labelPlacement="stacked" formControlName="cpf" inputmode="numeric"></ion-input>
+      </ion-item>
+
+      <ion-list-header>Candidatura</ion-list-header>
+      <ion-item>
+        <ion-select
+          label="Eleição"
+          labelPlacement="stacked"
+          formControlName="idEleicao"
+          interface="action-sheet"
+          placeholder="Selecione"
+        >
+          @for (eleicao of eleicoesAgendadas(); track eleicao.id) {
+          <ion-select-option [value]="eleicao.id">{{ eleicao.descricao }}</ion-select-option>
+          }
+        </ion-select>
+      </ion-item>
+      <ion-item>
+        <ion-select
+          label="Cargo"
+          labelPlacement="stacked"
+          formControlName="idCargo"
+          interface="action-sheet"
+          placeholder="Selecione"
+        >
+          @for (cargo of cargos(); track cargo.id) {
+          <ion-select-option [value]="cargo.id">{{ cargo.nome }}</ion-select-option>
+          }
+        </ion-select>
+      </ion-item>
+      <ion-item>
+        <ion-select
+          label="Partido"
+          labelPlacement="stacked"
+          formControlName="idPartido"
+          interface="action-sheet"
+          placeholder="Selecione"
+        >
+          @for (partido of partidos(); track partido.id) {
+          <ion-select-option [value]="partido.id">{{ partido.sigla }} · {{ partido.nome }}</ion-select-option>
+          }
+        </ion-select>
+      </ion-item>
+      <ion-item>
+        <ion-input
+          label="Número"
+          labelPlacement="stacked"
+          type="number"
+          formControlName="numeroEleitoral"
+          inputmode="numeric"
+        ></ion-input>
+      </ion-item>
+
+      <ion-list-header>Acesso</ion-list-header>
+      <ion-item>
+        <ion-input label="Usuário" labelPlacement="stacked" formControlName="username"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input
+          label="Senha"
+          labelPlacement="stacked"
+          type="password"
+          formControlName="senha"
+          helperText="Mínimo de 6 caracteres"
+        ></ion-input>
+      </ion-item>
+    </ion-list>
+
+    @if (eleicoesAgendadas().length === 0) {
+    <ion-text color="medium">
+      <p class="ion-padding-horizontal">Só é possível cadastrar candidatos em eleições agendadas.</p>
+    </ion-text>
+    }
+
+    <div class="ion-padding">
+      <ion-button expand="block" type="submit">Cadastrar</ion-button>
+    </div>
+  </form>
+</ion-content>

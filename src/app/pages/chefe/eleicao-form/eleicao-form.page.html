@@ -1,0 +1,39 @@
+<app-cabecalho titulo="Nova eleição" voltarPara="/chefe/eleicoes"></app-cabecalho>
+
+<ion-content>
+  <form [formGroup]="form" (ngSubmit)="salvar()">
+    <ion-list>
+      <ion-item>
+        <ion-input
+          label="Descrição"
+          labelPlacement="stacked"
+          formControlName="descricao"
+          placeholder="Eleição Geral"
+        ></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input label="Data" labelPlacement="stacked" type="date" formControlName="dataEleicao"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-select label="Turno" labelPlacement="stacked" formControlName="turno" interface="popover">
+          <ion-select-option [value]="1">1º turno</ion-select-option>
+          <ion-select-option [value]="2">2º turno</ion-select-option>
+        </ion-select>
+      </ion-item>
+      <ion-item>
+        <ion-input label="Abertura" labelPlacement="stacked" type="time" formControlName="horarioAbertura"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input
+          label="Encerramento"
+          labelPlacement="stacked"
+          type="time"
+          formControlName="horarioEncerramento"
+        ></ion-input>
+      </ion-item>
+    </ion-list>
+    <div class="ion-padding">
+      <ion-button expand="block" type="submit">Cadastrar</ion-button>
+    </div>
+  </form>
+</ion-content>

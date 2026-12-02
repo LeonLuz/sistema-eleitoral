@@ -1,0 +1,64 @@
+<app-cabecalho titulo="Candidatos"></app-cabecalho>
+
+<ion-content>
+  <ion-list>
+    <ion-item>
+      <ion-select
+        label="Eleição"
+        placeholder="Todas"
+        interface="action-sheet"
+        [value]="idEleicao()"
+        (ionChange)="filtrarEleicao($event.detail.value)"
+      >
+        <ion-select-option [value]="null">Todas</ion-select-option>
+        @for (eleicao of eleicoes(); track eleicao.id) {
+        <ion-select-option [value]="eleicao.id">{{ eleicao.descricao }}</ion-select-option>
+        }
+      </ion-select>
+    </ion-item>
+    <ion-item>
+      <ion-select
+        label="Cargo"
+        placeholder="Todos"
+        interface="action-sheet"
+        [value]="idCargo()"
+        (ionChange)="filtrarCargo($event.detail.value)"
+      >
+        <ion-select-option [value]="null">Todos</ion-select-option>
+        @for (cargo of cargos(); track cargo.id) {
+        <ion-select-option [value]="cargo.id">{{ cargo.nome }}</ion-select-option>
+        }
+      </ion-select>
+    </ion-item>
+  </ion-list>
+
+  @if (carregado() && filtrados().length === 0) {
+  <app-estado-vazio icone="ribbon-outline" mensagem="Nenhum candidato encontrado."></app-estado-vazio>
+  } @else {
+  <ion-list>
+    @for (candidato of filtrados(); track candidato.idUsuario) {
+    <ion-item-sliding #deslizante>
+      <ion-item>
+        <ion-label>
+          <h2>{{ candidato.numeroEleitoral }} · {{ candidato.nome }}</h2>
+          <p>{{ candidato.cargoNome }} · {{ candidato.partidoSigla }}</p>
+          <p>{{ nomeEleicao()(candidato.idEleicao) }}</p>
+        </ion-label>
+        <ion-note slot="end">Deslize para excluir</ion-note>
+      </ion-item>
+      <ion-item-options side="end">
+        <ion-item-option color="danger" (click)="excluir(candidato, deslizante)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+    }
+  </ion-list>
+  }
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="novo()">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

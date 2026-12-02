@@ -1,0 +1,48 @@
+<app-cabecalho titulo="Eleitores"></app-cabecalho>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="carregar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <ion-searchbar
+    placeholder="Buscar por nome, CPF ou título"
+    (ionInput)="busca.set($any($event).detail.value ?? '')"
+  ></ion-searchbar>
+
+  @if (falhou() && !carregado()) {
+  <app-estado-vazio
+    icone="cloud-offline-outline"
+    mensagem="Não foi possível carregar os eleitores."
+    textoAcao="Tentar novamente"
+    (acao)="carregar()"
+  ></app-estado-vazio>
+  } @else if (carregado() && filtrados().length === 0) {
+  <app-estado-vazio icone="people-outline" mensagem="Nenhum eleitor encontrado."></app-estado-vazio>
+  } @else {
+  <ion-list>
+    @for (eleitor of filtrados(); track eleitor.idUsuario) {
+    <ion-item-sliding #deslizante>
+      <ion-item button detail (click)="editar(eleitor)">
+        <ion-label>
+          <h2>{{ eleitor.nome }}</h2>
+          <p>CPF {{ eleitor.cpf }} · Título {{ eleitor.tituloEleitor }}</p>
+        </ion-label>
+        <ion-note slot="end">Z {{ eleitor.zona }} · S {{ eleitor.secao }}</ion-note>
+      </ion-item>
+      <ion-item-options side="end">
+        <ion-item-option color="danger" (click)="excluir(eleitor, deslizante)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+    }
+  </ion-list>
+  }
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="novo()">
+      <ion-icon name="person-add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

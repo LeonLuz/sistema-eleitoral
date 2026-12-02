@@ -1,0 +1,59 @@
+<app-cabecalho [titulo]="editando() ? 'Alterar eleitor' : 'Novo eleitor'" voltarPara="/chefe/eleitores"></app-cabecalho>
+
+<ion-content>
+  <form [formGroup]="form" (ngSubmit)="salvar()">
+    <ion-list>
+      <ion-list-header>Dados pessoais</ion-list-header>
+      <ion-item>
+        <ion-input label="Nome" labelPlacement="stacked" formControlName="nome"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input label="CPF" labelPlacement="stacked" formControlName="cpf" inputmode="numeric"></ion-input>
+      </ion-item>
+      <ion-list-header>Dados eleitorais</ion-list-header>
+      <ion-item>
+        <ion-input
+          label="Título de eleitor"
+          labelPlacement="stacked"
+          formControlName="tituloEleitor"
+          inputmode="numeric"
+          [maxlength]="12"
+        ></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input
+          label="Zona"
+          labelPlacement="stacked"
+          formControlName="zona"
+          inputmode="numeric"
+          [maxlength]="3"
+        ></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input
+          label="Seção"
+          labelPlacement="stacked"
+          formControlName="secao"
+          inputmode="numeric"
+          [maxlength]="4"
+        ></ion-input>
+      </ion-item>
+      <ion-list-header>Acesso</ion-list-header>
+      <ion-item>
+        <ion-input label="Usuário" labelPlacement="stacked" formControlName="username"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input
+          label="Senha"
+          labelPlacement="stacked"
+          type="password"
+          formControlName="senha"
+          [helperText]="editando() ? 'Deixe em branco para manter a senha atual' : 'Mínimo de 6 caracteres'"
+        ></ion-input>
+      </ion-item>
+    </ion-list>
+    <div class="ion-padding">
+      <ion-button expand="block" type="submit">{{ editando() ? 'Salvar alterações' : 'Cadastrar' }}</ion-button>
+    </div>
+  </form>
+</ion-content>

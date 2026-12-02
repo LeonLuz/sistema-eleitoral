@@ -1,0 +1,25 @@
+<app-cabecalho titulo="Partidos"></app-cabecalho>
+
+<ion-content>
+  @if (carregado() && partidos().length === 0) {
+  <app-estado-vazio icone="flag-outline" mensagem="Nenhum partido cadastrado."></app-estado-vazio>
+  } @else {
+  <ion-list>
+    @for (partido of partidos(); track partido.id) {
+    <ion-item>
+      <ion-label>
+        <h2>{{ partido.sigla }}</h2>
+        <p>{{ partido.nome }}</p>
+      </ion-label>
+      <ion-badge slot="end" color="tertiary">{{ partido.numero }}</ion-badge>
+    </ion-item>
+    }
+  </ion-list>
+  }
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="novo()">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

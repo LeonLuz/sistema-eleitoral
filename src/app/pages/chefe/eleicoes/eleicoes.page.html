@@ -1,0 +1,30 @@
+<app-cabecalho titulo="Eleições"></app-cabecalho>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="carregar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  @if (falhou() && !carregado()) {
+  <app-estado-vazio
+    icone="cloud-offline-outline"
+    mensagem="Não foi possível carregar as eleições."
+    textoAcao="Tentar novamente"
+    (acao)="carregar()"
+  ></app-estado-vazio>
+  } @else if (carregado() && eleicoes().length === 0) {
+  <app-estado-vazio icone="calendar-outline" mensagem="Nenhuma eleição cadastrada."></app-estado-vazio>
+  } @else {
+  <ion-list>
+    @for (eleicao of eleicoes(); track eleicao.id) {
+    <app-eleicao-item [eleicao]="eleicao" (click)="opcoes(eleicao)"></app-eleicao-item>
+    }
+  </ion-list>
+  }
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="nova()">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
