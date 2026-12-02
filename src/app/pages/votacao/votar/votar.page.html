@@ -1,0 +1,58 @@
+<app-cabecalho titulo="Votação" voltarPara="/votacao"></app-cabecalho>
+
+<ion-content>
+  @if (erro()) {
+  <app-estado-vazio
+    icone="alert-circle-outline"
+    [mensagem]="erro()!"
+    textoAcao="Tentar novamente"
+    (acao)="carregar()"
+  ></app-estado-vazio>
+  } @else if (eleicao(); as e) {
+  <app-eleicao-item [eleicao]="e" [clicavel]="false"></app-eleicao-item>
+
+  @if (e.status !== 'ABERTA') {
+  <ion-text color="warning">
+    <p class="ion-padding-horizontal">
+      Esta eleição está {{ e.status === 'AGENDADA' ? 'agendada' : 'encerrada' }}. O voto só é aceito com a eleição
+      aberta.
+    </p>
+  </ion-text>
+  } @for (cedula of cedulas(); track cedula.cargo.id) {
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ cedula.cargo.nome }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      @if (votados()[cedula.cargo.id]) {
+      <ion-chip color="success">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+        <ion-label>Voto registrado</ion-label>
+      </ion-chip>
+      } @else {
+      <ion-radio-group
+        [value]="selecionados()[cedula.cargo.id]"
+        (ionChange)="selecionar(cedula.cargo.id, $event.detail.value)"
+      >
+        @for (candidato of cedula.candidatos; track candidato.idUsuario) {
+        <ion-item lines="none">
+          <ion-radio [value]="candidato.idUsuario" justify="space-between">
+            <strong>{{ candidato.numeroEleitoral }}</strong> · {{ candidato.nome }} ({{ candidato.partidoSigla }})
+          </ion-radio>
+        </ion-item>
+        }
+      </ion-radio-group>
+      <ion-button
+        expand="block"
+        [disabled]="!selecionados()[cedula.cargo.id] || enviando() === cedula.cargo.id"
+        (click)="votar(cedula)"
+      >
+        Confirmar voto
+      </ion-button>
+      }
+    </ion-card-content>
+  </ion-card>
+  } @empty { @if (carregado()) {
+  <app-estado-vazio icone="ribbon-outline" mensagem="Nenhum candidato cadastrado nesta eleição."></app-estado-vazio>
+  } } }
+</ion-content>

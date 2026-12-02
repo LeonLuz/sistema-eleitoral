@@ -1,0 +1,32 @@
+<app-cabecalho titulo="Resultado final" voltarPara="/resultados"></app-cabecalho>
+
+<ion-content>
+  @if (erro()) {
+  <app-estado-vazio
+    icone="alert-circle-outline"
+    [mensagem]="erro()!"
+    textoAcao="Tentar novamente"
+    (acao)="carregar()"
+  ></app-estado-vazio>
+  } @else { @if (eleicao(); as e) {
+  <app-eleicao-item [eleicao]="e" [clicavel]="false"></app-eleicao-item>
+  } @for (cargo of resultado(); track cargo.idCargo) {
+  <app-apuracao-cargo [nomeCargo]="cargo.nomeCargo" [candidatos]="cargo.candidatos">
+    @if (cargo.empate) {
+    <ion-chip color="warning">
+      <ion-icon name="git-compare-outline"></ion-icon>
+      <ion-label>Empate: {{ nomesEmpatados(cargo) }}</ion-label>
+    </ion-chip>
+    } @else if (cargo.maisVotado; as vencedor) {
+    <ion-chip color="success">
+      <ion-icon name="trophy-outline"></ion-icon>
+      <ion-label>Mais votado: {{ vencedor.nomeCandidato }} ({{ vencedor.partidoSigla }})</ion-label>
+    </ion-chip>
+    } @else {
+    <ion-text color="medium"><p>Nenhum voto registrado para este cargo.</p></ion-text>
+    }
+  </app-apuracao-cargo>
+  } @empty { @if (carregado()) {
+  <app-estado-vazio icone="trophy-outline" mensagem="Nenhum candidato nesta eleição."></app-estado-vazio>
+  } } }
+</ion-content>

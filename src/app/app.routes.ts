@@ -4,6 +4,7 @@ import { autenticadoGuard, perfilGuard, visitanteGuard } from './core/guards/aut
 import { Perfil } from './core/models/models';
 
 const CHEFE: Perfil[] = ['CHEFE_SECAO'];
+const ELEITOR: Perfil[] = ['ELEITOR'];
 
 export const routes: Routes = [
   { path: '', redirectTo: 'inicio', pathMatch: 'full' },
@@ -67,6 +68,54 @@ export const routes: Routes = [
       {
         path: 'novo-chefe',
         loadComponent: () => import('./pages/chefe/novo-chefe/novo-chefe.page').then((m) => m.NovoChefePage),
+      },
+    ],
+  },
+  {
+    path: 'votacao',
+    canActivate: [perfilGuard],
+    data: { perfis: ELEITOR },
+    children: [
+      {
+        path: '',
+        loadComponent: () =>
+          import('./pages/votacao/eleicoes/votacao-eleicoes.page').then((m) => m.VotacaoEleicoesPage),
+      },
+      {
+        path: ':id',
+        loadComponent: () => import('./pages/votacao/votar/votar.page').then((m) => m.VotarPage),
+      },
+    ],
+  },
+  {
+    path: 'acompanhamento',
+    canActivate: [autenticadoGuard],
+    children: [
+      {
+        path: '',
+        loadComponent: () =>
+          import('./pages/acompanhamento/eleicoes/acompanhamento-eleicoes.page').then(
+            (m) => m.AcompanhamentoEleicoesPage,
+          ),
+      },
+      {
+        path: ':id',
+        loadComponent: () => import('./pages/acompanhamento/painel/painel.page').then((m) => m.PainelPage),
+      },
+    ],
+  },
+  {
+    path: 'resultados',
+    canActivate: [autenticadoGuard],
+    children: [
+      {
+        path: '',
+        loadComponent: () =>
+          import('./pages/resultados/eleicoes/resultados-eleicoes.page').then((m) => m.ResultadosEleicoesPage),
+      },
+      {
+        path: ':id',
+        loadComponent: () => import('./pages/resultados/resultado/resultado.page').then((m) => m.ResultadoPage),
       },
     ],
   },

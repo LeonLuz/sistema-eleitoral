@@ -1,0 +1,29 @@
+<app-cabecalho titulo="Acompanhamento" voltarPara="/acompanhamento"></app-cabecalho>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="atualizar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  @if (eleicao(); as e) {
+  <app-eleicao-item [eleicao]="e" [clicavel]="false"></app-eleicao-item>
+  } @if (erro()) {
+  <app-estado-vazio
+    icone="alert-circle-outline"
+    [mensagem]="erro()!"
+    [textoAcao]="encerrada() ? 'Ver resultado final' : 'Tentar novamente'"
+    (acao)="encerrada() ? verResultado() : ionViewDidEnter()"
+  ></app-estado-vazio>
+  } @else {
+  <ion-item lines="none">
+    <ion-icon name="refresh-outline" slot="start" color="medium"></ion-icon>
+    <ion-label color="medium">Atualiza sozinho a cada 5 segundos</ion-label>
+    <ion-note slot="end">{{ horaAtualizacao() }}</ion-note>
+  </ion-item>
+
+  @for (cargo of apuracao(); track cargo.idCargo) {
+  <app-apuracao-cargo [nomeCargo]="cargo.nomeCargo" [candidatos]="cargo.candidatos"></app-apuracao-cargo>
+  } @empty { @if (atualizadoEm()) {
+  <app-estado-vazio icone="stats-chart-outline" mensagem="Nenhum candidato nesta eleição."></app-estado-vazio>
+  } } }
+</ion-content>
