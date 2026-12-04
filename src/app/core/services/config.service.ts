@@ -11,16 +11,34 @@ export class ConfigService {
   readonly servidor = this.servidorAtual.asReadonly();
 
   url(caminho: string): string {
-    return `${this.servidorAtual()}${caminho}`;
+    const base = this.servidorAtual().replace(/\/+$/, '');
+    const rota = caminho.startsWith('/') ? caminho : `/${caminho}`;
+
+    return `${base}${rota}`;
   }
 
   definirServidor(endereco: string): void {
-    const normalizado = endereco.trim().replace(/\/+$/, '');
+    let normalizado = endereco.trim().replace(/\/+$/, '');
+
+    if (normalizado && !/^https?:\/\//i.test(normalizado)) {
+      normalizado = `http://${normalizado}`;
+    }
+
     localStorage.setItem(CHAVE_SERVIDOR, normalizado);
     this.servidorAtual.set(normalizado);
   }
 
   private carregar(): string {
-    return localStorage.getItem(CHAVE_SERVIDOR) ?? environment.apiUrl;
+    const salvo = localStorage.getItem(CHAVE_SERVIDOR);
+
+    if (!salvo) {
+      return environment.apiUrl;
+    }
+
+    if (!/^https?:\/\//i.test(salvo)) {
+      return `http://${salvo}`;
+    }
+
+    return salvo.replace(/\/+$/, '');
   }
 }

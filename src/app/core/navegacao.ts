@@ -1,4 +1,4 @@
-import { Perfil } from './models/models';
+import type { Perfil } from './models/models';
 
 export interface ItemMenu {
   titulo: string;

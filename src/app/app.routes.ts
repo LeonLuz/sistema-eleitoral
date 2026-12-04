@@ -1,7 +1,7 @@
 import type { Routes } from '@angular/router';
 
 import { autenticadoGuard, perfilGuard, visitanteGuard } from './core/guards/auth.guard';
-import { Perfil } from './core/models/models';
+import type { Perfil } from './core/models/models';
 
 const CHEFE: Perfil[] = ['CHEFE_SECAO'];
 const ELEITOR: Perfil[] = ['ELEITOR'];
