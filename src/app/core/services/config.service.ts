@@ -32,7 +32,7 @@ export class ConfigService {
     const salvo = localStorage.getItem(CHAVE_SERVIDOR);
 
     if (!salvo) {
-      return environment.apiUrl;
+      return environment.apiUrl.replace(/\/+$/, '');
     }
 
     if (!/^https?:\/\//i.test(salvo)) {
