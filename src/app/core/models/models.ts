@@ -105,6 +105,10 @@ export interface Candidato {
   partidoSigla: string;
   cargoNome: string;
   idEleicao: number;
+  cpf: string;
+  username: string;
+  idPartido: number;
+  idCargo: number;
 }
 
 export interface CandidatoRequest {
