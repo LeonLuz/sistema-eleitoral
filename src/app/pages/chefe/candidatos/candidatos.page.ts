@@ -11,7 +11,6 @@ import {
   IonItemSliding,
   IonLabel,
   IonList,
-  IonNote,
   IonSelect,
   IonSelectOption,
 } from '@ionic/angular';
@@ -36,7 +35,6 @@ import { EstadoVazioComponent } from '../../../shared/components/estado-vazio/es
     IonItemOptions,
     IonItemOption,
     IonLabel,
-    IonNote,
     IonIcon,
     IonFab,
     IonFabButton,
@@ -116,6 +114,10 @@ export class CandidatosPage {
 
   novo(): void {
     this.router.navigate(['/chefe/candidatos/novo']);
+  }
+
+  editar(candidato: Candidato): void {
+    this.router.navigate(['/chefe/candidatos', candidato.idUsuario]);
   }
 
   async excluir(candidato: Candidato, deslizante: IonItemSliding): Promise<void> {

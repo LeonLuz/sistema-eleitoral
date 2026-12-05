@@ -38,13 +38,12 @@
   <ion-list>
     @for (candidato of filtrados(); track candidato.idUsuario) {
     <ion-item-sliding #deslizante>
-      <ion-item>
+      <ion-item button detail (click)="editar(candidato)">
         <ion-label>
           <h2>{{ candidato.numeroEleitoral }} · {{ candidato.nome }}</h2>
           <p>{{ candidato.cargoNome }} · {{ candidato.partidoSigla }}</p>
           <p>{{ nomeEleicao()(candidato.idEleicao) }}</p>
         </ion-label>
-        <ion-note slot="end">Deslize para excluir</ion-note>
       </ion-item>
       <ion-item-options side="end">
         <ion-item-option color="danger" (click)="excluir(candidato, deslizante)">

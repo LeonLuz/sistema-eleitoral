@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NavController } from '@ionic/angular';
 import {
@@ -47,10 +47,16 @@ export class CandidatoFormPage implements OnInit {
   private readonly feedback = inject(FeedbackService);
   private readonly nav = inject(NavController);
 
+  readonly id = input<string>();
+  readonly editando = signal(false);
+  private readonly idEleicaoAtual = signal<number | null>(null);
+
   readonly eleicoes = signal<Eleicao[]>([]);
   readonly partidos = signal<Partido[]>([]);
   readonly cargos = signal<Cargo[]>([]);
-  readonly eleicoesAgendadas = computed(() => this.eleicoes().filter((e) => e.status === 'AGENDADA'));
+  readonly eleicoesAgendadas = computed(() =>
+    this.eleicoes().filter((e) => e.status === 'AGENDADA' || e.id === this.idEleicaoAtual()),
+  );
 
   readonly form = inject(FormBuilder).group({
     nome: ['', [Validators.required, Validators.maxLength(150)]],
@@ -64,6 +70,13 @@ export class CandidatoFormPage implements OnInit {
   });
 
   ngOnInit(): void {
+    const id = Number(this.id());
+    if (id) {
+      this.editando.set(true);
+      this.form.controls.senha.setValidators(Validators.minLength(6));
+      this.form.controls.senha.updateValueAndValidity();
+      this.carregarCandidato(id);
+    }
     forkJoin({
       eleicoes: this.eleicaoService.listar(),
       partidos: this.partidoService.listar(),
@@ -78,6 +91,28 @@ export class CandidatoFormPage implements OnInit {
     });
   }
 
+  private carregarCandidato(id: number): void {
+    this.candidatoService.buscar(id).subscribe({
+      next: (candidato) => {
+        this.idEleicaoAtual.set(candidato.idEleicao);
+        this.form.reset({
+          nome: candidato.nome,
+          cpf: candidato.cpf,
+          username: candidato.username,
+          senha: '',
+          numeroEleitoral: candidato.numeroEleitoral,
+          idPartido: candidato.idPartido,
+          idCargo: candidato.idCargo,
+          idEleicao: candidato.idEleicao,
+        });
+      },
+      error: async (erro) => {
+        await this.feedback.erro(erro, 'Candidato não encontrado');
+        this.nav.navigateBack('/chefe/candidatos');
+      },
+    });
+  }
+
   async salvar(): Promise<void> {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
@@ -88,28 +123,30 @@ export class CandidatoFormPage implements OnInit {
       return;
     }
     const valor = this.form.getRawValue();
+    const dados = {
+      nome: valor.nome ?? '',
+      cpf: valor.cpf ?? '',
+      username: valor.username ?? '',
+      senha: valor.senha ?? '',
+      numeroEleitoral: Number(valor.numeroEleitoral),
+      idPartido: Number(valor.idPartido),
+      idCargo: Number(valor.idCargo),
+      idEleicao: Number(valor.idEleicao),
+    };
     const loading = await this.feedback.carregando('Salvando...');
-    this.candidatoService
-      .cadastrar({
-        nome: valor.nome ?? '',
-        cpf: valor.cpf ?? '',
-        username: valor.username ?? '',
-        senha: valor.senha ?? '',
-        numeroEleitoral: Number(valor.numeroEleitoral),
-        idPartido: Number(valor.idPartido),
-        idCargo: Number(valor.idCargo),
-        idEleicao: Number(valor.idEleicao),
-      })
-      .subscribe({
-        next: async () => {
-          await loading.dismiss();
-          await this.feedback.sucesso('Candidato cadastrado.');
-          this.nav.navigateBack('/chefe/candidatos');
-        },
-        error: async (erro) => {
-          await loading.dismiss();
-          await this.feedback.erro(erro);
-        },
-      });
+    const requisicao = this.editando()
+      ? this.candidatoService.atualizar(Number(this.id()), dados)
+      : this.candidatoService.cadastrar(dados);
+    requisicao.subscribe({
+      next: async () => {
+        await loading.dismiss();
+        await this.feedback.sucesso(this.editando() ? 'Candidato atualizado.' : 'Candidato cadastrado.');
+        this.nav.navigateBack('/chefe/candidatos');
+      },
+      error: async (erro) => {
+        await loading.dismiss();
+        await this.feedback.erro(erro);
+      },
+    });
   }
 }

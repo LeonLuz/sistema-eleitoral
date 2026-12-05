@@ -31,7 +31,7 @@ export const ITENS_MENU: ItemMenu[] = [
     url: '/chefe/candidatos',
     icone: 'ribbon-outline',
     perfis: ['CHEFE_SECAO'],
-    descricao: 'Cadastrar e excluir candidatos',
+    descricao: 'Cadastrar, alterar e excluir candidatos',
   },
   {
     titulo: 'Partidos',

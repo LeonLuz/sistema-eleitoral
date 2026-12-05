@@ -62,6 +62,11 @@ export const routes: Routes = [
           import('./pages/chefe/candidato-form/candidato-form.page').then((m) => m.CandidatoFormPage),
       },
       {
+        path: 'candidatos/:id',
+        loadComponent: () =>
+          import('./pages/chefe/candidato-form/candidato-form.page').then((m) => m.CandidatoFormPage),
+      },
+      {
         path: 'partidos',
         loadComponent: () => import('./pages/chefe/partidos/partidos.page').then((m) => m.PartidosPage),
       },

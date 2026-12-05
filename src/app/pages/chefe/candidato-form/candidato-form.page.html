@@ -1,4 +1,7 @@
-<app-cabecalho titulo="Novo candidato" voltarPara="/chefe/candidatos"></app-cabecalho>
+<app-cabecalho
+  [titulo]="editando() ? 'Alterar candidato' : 'Novo candidato'"
+  voltarPara="/chefe/candidatos"
+></app-cabecalho>
 
 <ion-content>
   <form [formGroup]="form" (ngSubmit)="salvar()">
@@ -71,19 +74,19 @@
           labelPlacement="stacked"
           type="password"
           formControlName="senha"
-          helperText="Mínimo de 6 caracteres"
+          [helperText]="editando() ? 'Deixe em branco para manter a senha atual' : 'Mínimo de 6 caracteres'"
         ></ion-input>
       </ion-item>
     </ion-list>
 
     @if (eleicoesAgendadas().length === 0) {
     <ion-text color="medium">
-      <p class="ion-padding-horizontal">Só é possível cadastrar candidatos em eleições agendadas.</p>
+      <p class="ion-padding-horizontal">Só é possível cadastrar ou alterar candidatos em eleições agendadas.</p>
     </ion-text>
     }
 
     <div class="ion-padding">
-      <ion-button expand="block" type="submit">Cadastrar</ion-button>
+      <ion-button expand="block" type="submit">{{ editando() ? 'Salvar alterações' : 'Cadastrar' }}</ion-button>
     </div>
   </form>
 </ion-content>
