@@ -2,23 +2,32 @@
 
 <ion-content>
   @if (usuario(); as u) {
-  <ion-list>
-    <ion-list-header>Dados</ion-list-header>
-    <ion-item>
-      <ion-label>Nome</ion-label>
-      <ion-note slot="end">{{ u.nome }}</ion-note>
-    </ion-item>
-    <ion-item>
-      <ion-label>CPF</ion-label>
-      <ion-note slot="end">{{ u.cpf }}</ion-note>
-    </ion-item>
-    <ion-item>
-      <ion-label>Perfis</ion-label>
-      <ion-note slot="end">{{ perfisTexto(u) }}</ion-note>
-    </ion-item>
-  </ion-list>
-
   <form [formGroup]="form" (ngSubmit)="salvar()">
+    <ion-list>
+      <ion-list-header>Dados</ion-list-header>
+      @if (ehChefe()) {
+      <ion-item>
+        <ion-input label="Nome" labelPlacement="stacked" formControlName="nome"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input label="CPF" labelPlacement="stacked" formControlName="cpf" inputmode="numeric"></ion-input>
+      </ion-item>
+      } @else {
+      <ion-item>
+        <ion-label>Nome</ion-label>
+        <ion-note slot="end">{{ u.nome }}</ion-note>
+      </ion-item>
+      <ion-item>
+        <ion-label>CPF</ion-label>
+        <ion-note slot="end">{{ u.cpf }}</ion-note>
+      </ion-item>
+      }
+      <ion-item>
+        <ion-label>Perfis</ion-label>
+        <ion-note slot="end">{{ perfisTexto(u) }}</ion-note>
+      </ion-item>
+    </ion-list>
+
     <ion-list>
       <ion-list-header>Alterar acesso</ion-list-header>
       <ion-item>

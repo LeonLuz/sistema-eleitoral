@@ -38,6 +38,16 @@ export class AuthService {
     );
   }
 
+  atualizarNome(nome: string): void {
+    const atual = this.sessaoAtual();
+    if (!atual || atual.nome === nome) {
+      return;
+    }
+    const atualizada: Sessao = { ...atual, nome };
+    localStorage.setItem(CHAVE_SESSAO, JSON.stringify(atualizada));
+    this.sessaoAtual.set(atualizada);
+  }
+
   logout(): void {
     localStorage.removeItem(CHAVE_SESSAO);
     this.sessaoAtual.set(null);

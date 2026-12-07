@@ -35,6 +35,13 @@ export interface UsuarioUpdateSelfRequest {
   novaSenha: string;
 }
 
+export interface ChefeUpdateSelfRequest {
+  nome: string;
+  cpf: string;
+  username: string;
+  novaSenha: string;
+}
+
 export interface CriarChefeSecaoRequest {
   nome: string;
   cpf: string;

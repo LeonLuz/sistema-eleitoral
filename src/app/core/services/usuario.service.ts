@@ -2,7 +2,12 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
-import { CriarChefeSecaoRequest, Usuario, UsuarioUpdateSelfRequest } from '../models/models';
+import {
+  ChefeUpdateSelfRequest,
+  CriarChefeSecaoRequest,
+  Usuario,
+  UsuarioUpdateSelfRequest,
+} from '../models/models';
 import { ConfigService } from './config.service';
 
 @Injectable({ providedIn: 'root' })
@@ -16,6 +21,10 @@ export class UsuarioService {
 
   atualizarMeusDados(dados: UsuarioUpdateSelfRequest): Observable<Usuario> {
     return this.http.put<Usuario>(this.config.url('/api/usuarios/me'), dados);
+  }
+
+  atualizarMeusDadosChefe(dados: ChefeUpdateSelfRequest): Observable<Usuario> {
+    return this.http.put<Usuario>(this.config.url('/api/usuarios/chefe/me'), dados);
   }
 
   cadastrarChefe(dados: CriarChefeSecaoRequest): Observable<Usuario> {
